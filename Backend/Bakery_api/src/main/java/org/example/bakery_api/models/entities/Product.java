@@ -23,6 +23,8 @@ public class Product {
 
     private String nameProduct;
     private String description;
+    private String category;
+    private String image;
     private double price;
     private int stock;
 

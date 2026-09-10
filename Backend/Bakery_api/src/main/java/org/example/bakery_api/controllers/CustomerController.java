@@ -29,15 +29,16 @@ public class CustomerController {
         * Headers: Content-Type: application/json
         * Body:
         * {
-        *   "name": "John Doe",
-        *   "email": "john.doe@example.com",
-        *   "phone": "1234567890",
-        *   "address": "123 Main St, City, Country"
-        *   "password": "password123"
-        * }
+        *  "name": "John Doe",
+        *  "email": "john.doe@example.com",
+        *  "phone": "2394-7234",
+        *  "address": "123 Main St, City, Country",
+        *  "password": "password123"
+        *  }
         *
+        *  Nota: Asegúrate de reemplazar los valores por los que desees probar.
         *
-        * */
+        */
 
     }
 

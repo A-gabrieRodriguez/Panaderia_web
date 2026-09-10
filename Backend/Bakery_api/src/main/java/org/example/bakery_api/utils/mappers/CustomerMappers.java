@@ -17,6 +17,7 @@ public interface CustomerMappers { //Usamos una interfaz para definir los métod
     // tiempo de compilación DTO -> Entity
 
 
+    //CustomerCreateRequest -> Customer
     @Mapping(target = "id", ignore = true)// Ignora el campo "id" al mapear de CustomerCreateRequest a Customer,
         // ya que el ID se generará automáticamente.
     Customer toEntity(CustomerCreateRequest request);
