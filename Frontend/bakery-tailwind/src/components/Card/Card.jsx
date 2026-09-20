@@ -1,4 +1,5 @@
- import React, { useState } from "react";
+import React, { useState } from "react";
+import defaultImage from "../../assets/donuts.jpg"; // Imagen por defecto
 
 const Card = ({ img, title, description, price }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -8,10 +9,14 @@ const Card = ({ img, title, description, price }) => {
       className="relative rounded-2xl overflow-hidden cursor-pointer group w-full"
       onClick={() => setIsOpen(!isOpen)}
     >
-      {/* Imagen de fondo */}
+      {/* Imagen de fondo con fallback mediante onError */}
       <img
-        src={img}
-        alt="Image pastries"
+        src={img || defaultImage}
+        alt={title || "Imagen de producto"}
+        onError={(e) => {
+          e.target.onerror = null; // Evita bucle infinito si defaultImage falla
+          e.target.src = defaultImage;
+        }}
         className="w-full rounded-md object-cover h-72 md:h-80 lg:h-96 transition-transform duration-300 group-hover:scale-105"
       />
 
@@ -34,8 +39,12 @@ const Card = ({ img, title, description, price }) => {
         <div className={`transition-all duration-500 ease-out ${isOpen ? "opacity-100 mt-4" : "opacity-0 mt-0"}`}>
           <p className="text-amber-800 text-sm md:text-base leading-relaxed">{description}</p>
           <button
-            type="submit"
+            type="button"
             className="text-white bg-gradient-to-r from-amber-600 to-yellow-500 hover:from-amber-700 hover:to-yellow-600 focus:ring-4 focus:outline-none focus:ring-amber-300 font-extrabold rounded-lg text-base w-full sm:w-auto px-7 py-3 text-center mt-8 shadow-md transform hover:scale-105 transition-all duration-200"
+            onClick={(e) => {
+              e.stopPropagation(); // Evita que al dar clic al botón se abra/cierre la tarjeta
+              // Aquí irá la lógica de añadir al carrito
+            }}
           >
             Añadir
           </button>

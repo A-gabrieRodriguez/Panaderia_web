@@ -1,0 +1,1 @@
+INSERT INTO product (id, name, description, price, category, image, stock) VALUES('1', 'Bolo de Chocolate', 'Bolo de chocolate com cobertura de ganache', 25.00, 'Bolos', 'bolo_chocolate.jpg', 10);

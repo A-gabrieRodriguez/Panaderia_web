@@ -14,3 +14,7 @@ spring:
     properties:
       hibernate:
         dialect: ${SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT}
+
+  liquibase:
+    enabled: ${SPRING_LIQUIBASE_ENABLED}
+    change-log: ${SPRING_LIQUIBASE_CHANGE_LOG}
