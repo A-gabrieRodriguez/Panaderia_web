@@ -23,13 +23,13 @@ public class Product {
 
     private String nameProduct;
     private String description;
-    private String category;
+    private String category; // In this case only have 3 categories: "bread", "pastry" and "cake"
     private String image;
     private double price;
     private int stock;
 
-    //A product can have many sales
+    //A product can have many salesDetails
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @JsonIgnore
-    private List<Sales> sales;
+    private List<SalesDetails> salesDetails;
 }

@@ -7,6 +7,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.sql.Timestamp;
 import java.util.List;
 import java.util.UUID;
 
@@ -21,9 +22,10 @@ public class Sales {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID idSales;
 
+    private String nameBill;
+    private Timestamp date;
     private Float priceTotal;
     private String dateSales;
-    private String product;
     private String costumer;
 
     //many sales can belong to one customer

@@ -1,21 +1,52 @@
-const Input = ({ id, label, placeholder, required, type, warningMessage }) => {
+const Input = ({
+  id,
+  label,
+  placeholder,
+  required = false,
+  type = "text",
+  warningMessage,
+  name,
+  value,
+  onChange
+}) => {
   return (
     <div className="mb-5">
-      <label htmlFor={id} className="block mb-2 text-2xl font-extrabold text-gray-900 dark:text-amber-700">{label}</label>
+      {label && (
+        <label htmlFor={id} className="block mb-2 text-2xl font-extrabold text-amber-800">
+          {label}
+        </label>
+      )}
 
+      {/*
+      Las variables del input
+      id: para asociar el label con el input
+      label: texto que se muestra como etiqueta del input
+      placeholder: texto que se muestra dentro del input cuando está vacío
+      required: indica si el input es obligatorio o no
+      type: tipo de input (text, number, email, etc.)
+      warningMessage: mensaje de advertencia que se muestra debajo del input si hay un error
+      name: nombre del input para identificarlo en el formulario
+      value: valor actual del input
+      onChange: función que se ejecuta cuando el valor del input cambia
+      
+      Styles: Cambiamos h-15 por h-16 y simplificamos los colores   
+      */}
       <input
         type={type}
         id={id}
-        className="h-15 bg-white border border-gray-300 text-2xl rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-amber-50  dark:placeholder-gray-400 dark:text-black dark:focus:ring-blue-500 dark:focus:border-blue-500"
+        name={name}
+        value={value}
+        onChange={onChange}
+        /* Cambiamos h-15 por h-16 y simplificamos los colores */
+        className="bg-amber-50 text-amber-900 text-xl rounded-lg block w-full p-3 placeholder-amber-40"
         placeholder={placeholder}
         required={required}
       />
 
-      {warningMessage ? (
+      {warningMessage && (
         <p className="mt-2 text-sm text-red-600">{warningMessage}</p>
-      ) : null}
+      )}
     </div>
   );
 };
-
 export default Input;

@@ -19,10 +19,9 @@ public class SalesDetails {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID idSalesDetails;
 
-    private String productName;
     private Integer quantity;
     private Float unitPrice;
-    private Float totalPrice;//we going to store the total price for this item (quantity * unitPrice)
+    private Float totalPrice; // We going to store the total price for this item (quantity * unitPrice)
 
     //many sales details can belong to one product
     @ManyToOne(fetch = FetchType.LAZY)

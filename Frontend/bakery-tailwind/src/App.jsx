@@ -9,18 +9,23 @@ import WriteUs from './components/WriteUs.jsx';
 import Footer from './components/Footer.jsx';
 import Nosotros from './Nosotros.jsx';
 import Productos from './Productos.jsx';
+import AddProduct from './AddProduct.jsx';
 import Card from './components/Card/Card.jsx';
 import Carousel from './components/Carousel.jsx';
 import Reveal from './components/Reveal.jsx';
 import PieceCake from './assets/pieces-cake.jpg';
 import Cupcakes from './assets/cupcakes.jpg';
 import Donuts from './assets/donuts.jpg';
-
+import { Link } from 'react-router-dom';
 const App = () => {
   return (
     <>
+      <Link to="/add-product">
+        Agregar producto
+      </Link>
+
       {/* Navbar siempre visible */}
-      <Navbar clickHandler={true}/>
+      <Navbar clickHandler={true} />
 
       {/* Contenido que cambia */}
       <Routes>
@@ -37,10 +42,10 @@ const App = () => {
               <Title text="Productos de temporada" />
             </Reveal>
 
-              <div className="w-full px-4 py-8 sm:px-6 lg:px-8">
-                <div className="w-full max-w-8xl mx-auto mt-6">
-                  <Reveal>
-                    <Carousel>
+            <div className="w-full px-4 py-8 sm:px-6 lg:px-8">
+              <div className="w-full max-w-8xl mx-auto mt-6">
+                <Reveal>
+                  <Carousel>
                     <Card
                       img={PieceCake}
                       title="Piece of Cake"
@@ -89,11 +94,12 @@ const App = () => {
                       description="Tarta de frutas frescas sobre crema pastelera y masa quebrada casera. Color y sabor en cada porción."
                       price="$6.00"
                     />
-                    </Carousel>
-                  </Reveal>
-                </div>
+                  </Carousel>
+                </Reveal>
               </div>
+            </div>
 
+            {/* Reveal using for animation when scrolling to the element */}
             <Reveal>
               <WriteUs />
             </Reveal>
@@ -103,8 +109,10 @@ const App = () => {
             </Reveal>
           </>
         } />
+
         <Route path="/nosotros" element={<Nosotros />} />
-  <Route path="/productos" element={<Reveal><Productos /></Reveal>} />
+        <Route path="/productos" element={<Reveal><Productos /></Reveal>} />
+        <Route path="/add-product" element={<Reveal><AddProduct /></Reveal>} />
       </Routes>
     </>
   )

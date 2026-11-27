@@ -3,6 +3,7 @@ package org.example.bakery_api.services.implement;
 import lombok.AllArgsConstructor;
 import org.example.bakery_api.models.dtos.request.products.UpdateProducto;
 import org.example.bakery_api.models.dtos.request.products.CreateProductRequest;
+import org.example.bakery_api.models.dtos.response.DeleteProductResponse;
 import org.example.bakery_api.models.dtos.response.ProductResponse;
 import org.example.bakery_api.models.entities.Product;
 import org.example.bakery_api.repository.ProductsRepository;
@@ -45,7 +46,48 @@ public class ProductServiceImpl implements ProductsService {
     }
 
     @Override
-    public ProductResponse updateProducto(UpdateProducto updateProducto) {
-        return null;
+    public ProductResponse updateProduct(UpdateProducto updateProducto) {
+        //Calling funtion getProduct
+        if(updateProducto.getId()==null)throw new RuntimeException("Product not found with id: " + updateProducto.getId());
+
+        System.out.println("El producto es: " + updateProducto);
+
+        Product product = productsRepository.findById(updateProducto.getId())
+                .orElseThrow(() -> new RuntimeException("Product not found with id: " + updateProducto.getId()));
+
+        // Actualizar los datos del producto existente
+        productMapper.updateEntity(updateProducto, product);
+
+        // Guardar los cambios
+        Product updatedProduct = productsRepository.save(product);
+
+        // Convertir Entity -> Response DTO
+        return productMapper.toResponseDTO(updatedProduct);
+    }
+
+    @Override
+    public DeleteProductResponse deleteProduct(UUID productId) {
+
+        System.out.println("El producto a eliminar es: " + productId);
+        Product product = productsRepository.findById(productId)
+                .orElseThrow(() ->
+                        new RuntimeException(
+                                "Product not found with id: " + productId
+                        )
+                );
+
+        System.out.println("El id a eliminar es: " + productId);
+        System.out.println("El producto a eliminar es: " + product.getNameProduct());
+
+        ProductResponse productResponse = productMapper.toResponseDTO(product);
+
+        System.out.println("El productResponse a eliminar es: " + productResponse.getNameProduct());
+
+        productsRepository.deleteById(productId);
+
+        return DeleteProductResponse.builder()
+                .message("Producto eliminado correctamente")
+                .product(productResponse)
+                .build();
     }
 }

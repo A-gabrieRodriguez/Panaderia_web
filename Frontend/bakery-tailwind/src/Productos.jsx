@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-
 import Image from "./assets/slice_background.jpg";
 import Footer from './components/Footer.jsx';
 import ImageSlice from "./components/Slice/ImageSlice2.jsx";
@@ -9,7 +8,6 @@ import PieceCake from "./assets/pieces-cake.jpg";
 import CakeIcon from "./assets/cake-icon.png";
 import PastryIcon from "./assets/pastries.png";
 import SaltyIcon from "./assets/saltyPastries.png";
-
 import CategoryOptions from "./components/CategoryOption.jsx";
 
 const Productos = () => {

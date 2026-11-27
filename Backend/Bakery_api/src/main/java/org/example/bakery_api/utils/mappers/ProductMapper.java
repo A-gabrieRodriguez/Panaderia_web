@@ -6,6 +6,7 @@ import org.example.bakery_api.models.dtos.response.ProductResponse;
 import org.example.bakery_api.models.entities.Product;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 import java.util.List;
 
@@ -23,5 +24,6 @@ public interface ProductMapper {
     List<ProductResponse> toResponseList(List<Product> products);
 
     //Update Product
-    ProductResponse toEntity(UpdateProducto productResponse);
+    @Mapping(target = "id", ignore = true)
+    void updateEntity(UpdateProducto updateProducto, @MappingTarget Product product);
 }
