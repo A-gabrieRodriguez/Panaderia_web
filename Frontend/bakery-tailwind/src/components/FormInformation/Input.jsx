@@ -37,7 +37,6 @@ const Input = ({
         name={name}
         value={value}
         onChange={onChange}
-        /* Cambiamos h-15 por h-16 y simplificamos los colores */
         className="bg-amber-50 text-amber-900 text-xl rounded-lg block w-full p-3 placeholder-amber-40"
         placeholder={placeholder}
         required={required}

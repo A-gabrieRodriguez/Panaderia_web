@@ -20,10 +20,6 @@ import { Link } from 'react-router-dom';
 const App = () => {
   return (
     <>
-      <Link to="/add-product">
-        Agregar producto
-      </Link>
-
       {/* Navbar siempre visible */}
       <Navbar clickHandler={true} />
 
@@ -104,9 +100,7 @@ const App = () => {
               <WriteUs />
             </Reveal>
 
-            <Reveal>
-              <Footer />
-            </Reveal>
+
           </>
         } />
 
@@ -114,6 +108,9 @@ const App = () => {
         <Route path="/productos" element={<Reveal><Productos /></Reveal>} />
         <Route path="/add-product" element={<Reveal><AddProduct /></Reveal>} />
       </Routes>
+      <Reveal>
+        <Footer />
+      </Reveal>
     </>
   )
 }

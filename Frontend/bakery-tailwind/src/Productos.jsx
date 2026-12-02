@@ -91,7 +91,6 @@ const Productos = () => {
         )}
       </div>
 
-      <Footer />
     </>
   );
 };

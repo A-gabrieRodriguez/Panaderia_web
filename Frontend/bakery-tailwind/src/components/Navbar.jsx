@@ -4,7 +4,7 @@ import { NavLink } from 'react-router-dom';
 const Navbar = () => {
     return (
         <header className="relative">
-            <nav className="absolute top-0 left-0 w-full flex items-center px-8 py-4 z-20">
+            <nav className="absolute top-0 left-0 w-full flex items-center justify-between px-8 py-4 z-20">
 
                 <div className="flex items-center space-x-4">
                     <img
@@ -19,8 +19,8 @@ const Navbar = () => {
                     />
                 </div>
 
+                {/* Enlaces principales */}
                 <ul className="flex space-x-8 ml-20 text-3xl">
-
                     <li>
                         <NavLink
                             to="/"
@@ -59,8 +59,24 @@ const Navbar = () => {
                             Nosotros
                         </NavLink>
                     </li>
-
                 </ul>
+
+                {/* Botón separado a la derecha */}
+                <div className="ml-auto">
+                    <NavLink
+                        to="/add-product"
+                        className={({ isActive }) =>
+                            `inline-block text-xl font-extrabold px-5 py-2.5 rounded-lg transition-colors ${
+                                isActive
+                                    ? "bg-amber-300 text-amber-950"
+                                    : "bg-amber-500 text-white hover:bg-amber-400"
+                            }`
+                        }
+                    >
+                        Registrarse
+                    </NavLink>
+                </div>
+
             </nav>
         </header>
     );

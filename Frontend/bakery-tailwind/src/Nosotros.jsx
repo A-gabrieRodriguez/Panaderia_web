@@ -66,7 +66,6 @@ const Nosotros = () => {
 
     </Reveal>
 
-      <Footer />
     </>
   );
 }
