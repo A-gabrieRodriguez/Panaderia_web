@@ -1,6 +1,7 @@
 package org.example.bakery_api.utils.mappers;
 
 import org.example.bakery_api.models.dtos.request.customer.CustomerCreateRequest;
+import org.example.bakery_api.models.dtos.request.customer.CustomerUpdateRequest;
 import org.example.bakery_api.models.dtos.response.CustomerResponse;
 import org.example.bakery_api.models.entities.Customer;
 import org.mapstruct.Mapper;
@@ -34,6 +35,6 @@ public interface CustomerMappers { //Usamos una interfaz para definir los métod
     // Actualiza una entidad Customer existente con los datos de un DTO CustomerCreateRequest.
     // El campo "id" se ignora durante la actualización.
     @Mapping(target = "id", ignore = true)
-    void updateCustomer(CustomerCreateRequest request, @MappingTarget Customer customer);
+    void toUpdateCustomer(CustomerUpdateRequest request, @MappingTarget Customer customer);
 
 }

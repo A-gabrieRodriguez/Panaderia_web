@@ -1,6 +1,7 @@
 package org.example.bakery_api.controllers;
 
 import org.example.bakery_api.models.dtos.request.customer.CustomerCreateRequest;
+import org.example.bakery_api.models.dtos.request.customer.CustomerUpdateRequest;
 import org.example.bakery_api.models.dtos.response.CustomerResponse;
 import org.example.bakery_api.services.CustomerService;
 import org.springframework.http.ResponseEntity;
@@ -46,5 +47,16 @@ public class CustomerController {
     public ResponseEntity<?> getAllCustomers() {
         return ResponseEntity.ok(customerService.getAllCustomers());
     }
+
+    @DeleteMapping("/delete-customer/{id}")
+    public ResponseEntity<?> deleteCustomer(@PathVariable("id") String id) {
+        return ResponseEntity.ok(customerService.deleteCustomer(java.util.UUID.fromString(id)));
+    }
+
+    @PutMapping("/update-customer")
+    public ResponseEntity<?> updateCustomer(@RequestBody CustomerUpdateRequest request) {
+        return ResponseEntity.ok(customerService.updateCustomer(request));
+    }
+
 
 }

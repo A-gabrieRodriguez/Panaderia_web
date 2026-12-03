@@ -38,14 +38,22 @@ public class CustomerServiceImpl implements CustomerService {
 
     @Override
     public CustomerResponse getbyId(UUID id) {
-        // Buscar el cliente por su ID
+        // Search for the customer by ID in the repository, if not found throw an exception
         Customer customer = customerRespository.findById(id).orElseThrow(() -> new RuntimeException("Customer not found with id: " + id));
+
         return customerMapper.toResponseDto(customer);
     }
 
     @Override
     public CustomerResponse updateCustomer(CustomerUpdateRequest request) {
-        return null;
+        Customer customer = customerRespository.findById(request.getId()).orElseThrow();
+        if(customer == null) {
+            throw new RuntimeException("Customer not found with id: " + request.getId());
+        }
+        customerMapper.toUpdateCustomer(request, customer);
+        Customer updatedCustomer = customerRespository.save(customer);
+
+        return customerMapper.toResponseDto(updatedCustomer);
     }
 
     @Override
@@ -53,5 +61,20 @@ public class CustomerServiceImpl implements CustomerService {
         return customerRespository.findAll().stream()
                 .map(customerMapper::toResponseDto)
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public CustomerResponse deleteCustomer(UUID id) {
+
+        Customer customer = customerRespository.findById(id)
+                .orElseThrow(() -> new RuntimeException(
+                        "Customer not found with id: " + id
+                ));
+
+        CustomerResponse response = customerMapper.toResponseDto(customer);
+
+        customerRespository.delete(customer);
+
+        return response;
     }
 }

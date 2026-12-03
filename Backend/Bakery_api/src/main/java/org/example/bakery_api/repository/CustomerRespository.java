@@ -9,4 +9,5 @@ import java.util.UUID;
 public interface CustomerRespository extends JpaRepository<Customer, Long> {
     Optional<Customer> findByEmail(UUID id);
     Optional<Customer> findById(UUID id);
+    Optional<Customer> deleteById(UUID id);
 }

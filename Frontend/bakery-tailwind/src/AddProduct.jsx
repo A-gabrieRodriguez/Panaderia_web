@@ -104,8 +104,7 @@ const AddProduct = () => {
         <>
             <ImageSlice image={Image} />
 
-
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} className='p-20'>
 
                 <Input
                     id="name"

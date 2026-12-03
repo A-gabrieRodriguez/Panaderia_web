@@ -13,5 +13,6 @@ public interface CustomerService {
     CustomerResponse getbyId(UUID id);
     CustomerResponse updateCustomer(CustomerUpdateRequest request);
     List<CustomerResponse> getAllCustomers();
+    CustomerResponse deleteCustomer(UUID id);
 
 }
